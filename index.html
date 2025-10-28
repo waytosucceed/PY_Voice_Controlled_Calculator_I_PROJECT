@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width: device-width, initial-scale=1.0">
+    <title>PROJECT</title>
+    <link rel="icon" type="image/x-icon" href="Logo_last.png" />
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #ffde57;
+            text-align: center;
+            color: #333;
+            word-wrap: break-word;
+        }
+
+        .header {
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            padding: 5px 30px;
+            background-color: white;
+            text-align: left;
+        }
+
+        .logo {
+            width: 5%;
+        }
+
+        img {
+            vertical-align: middle;
+        }
+
+        .header-image {
+            width: 30%;
+            height: auto;
+            margin-bottom: 10px;
+        }
+
+        .container {
+            margin: 1rem 2rem;
+            padding: 1rem;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #007bff;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 1.2em;
+            line-height: 1.6;
+            margin: 20px 2rem;
+        }
+
+        .highlight {
+            background: #eee;
+            padding: 10px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .image-container {
+            margin: 20px 0;
+        }
+
+        .image-container img {
+            width: 100%;
+            max-width: 250px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .footer {
+            background: #007bff;
+            color: #fff;
+            padding: 10px;
+            margin-top: 20px;
+            border-radius: 8px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.3s ease;
+            font-weight: bold;
+        }
+
+        .button:hover {
+            background-color: #0056b3;
+        }
+
+        ol {
+            li {
+                margin-bottom: 0.7rem;
+            }
+        }
+
+        .instruction-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .instruction-img {
+            width: 100%;
+            height: auto;
+        }
+
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+            justify-content: center;
+            align-items: center;
+            overflow: auto;
+        }
+
+        .modal-content {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            width: 80%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: #000;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Style for hidden image */
+        .hidden-image {
+            display: none;
+            margin-top: 20px;
+            max-width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <img src="./logo/Logo.png" alt="Logo" class="logo" />
+        <img src="./logo/header.png" alt="Header" class="header-image" />
+    </header>
+    <!-- <p style="text-align: center; font-size: 1.7rem; font-weight: bold; margin-bottom: 0;margin-top: 0;">
+        <br>👉🏽<a href="https://github.com/WayToSucceed-Coding/Class-27-Project-Template.git" target="_blank" class="">Click To Get Images</a>
+    </p> -->
+    <div class="container">
+
+        <h1>Quick Voice Note</h1>
+        <p style="font-size: 1.5rem;text-align: left;">
+           Build a simple voice note-taking app using Streamlit and speech recognition.
+
+<br>When you press the record button and speak, the app will:
+
+        </p>
+        <ul style="font-size: 1.5rem;text-align: left;">
+            <li>Convert your voice into text</li>
+            <li>Save the note in a .txt file</li>
+            <li>Display the saved note on the screen</li>
+        </ul>
+        
+
+       
+
+        <p style="font-size: 1.5rem;text-align: left;">
+            <b>
+                <u>Here are the steps you need to follow:</u>
+
+<br>Step 1: Create the Project Folder and File
+            </b>
+
+            </b>
+        <ul style="font-size: 1.5rem;text-align: left;">
+            <li>Create a new folder named <b>Quick_Voice_Note</b></li>
+            <li>Inside this folder, create a Python file named <b>app.py</b>.</li>
+
+
+        </ul>
+
+        </p>
+
+
+
+        <p style="font-size: 1.5rem;text-align: left;">
+            <b>Step 2: Import Required Libraries</b>
+
+        </p>
+
+        <ul style="font-size: 1.5rem;text-align: left;">
+            <li>Import the <b>streamlit</b> library.</li>
+            <li>Import the <b>speech_recognition</b> library as <b>sr</b>.</li>
+
+
+        </ul>
+
+
+
+        <p style="font-size: 1.5rem;text-align: left;">
+            <b>Step 3: Set Page Title and Heading</b>
+        </p>
+        <ul style="font-size: 1.5rem;text-align: left;">
+           <li>Use the <b>set_page_config()</b> function of the Streamlit library to set the <b>page title</b> as <b>"Quick Voice Note"</b> and <b>icon</b> as "📝".</li>
+           <li>Use the <b>title()</b> function of the Streamlit library to display the heading: <b>"📝 Quick Voice Note"</b>.</li>
+        </ul>
+
+
+
+        <p style="font-size: 1.5rem;text-align: left;">
+            <b>Step 4: Add a Voice Input Widget</b>
+        </p>
+        <ul style="font-size: 1.5rem;text-align: left;">
+            <li>Use the <b>audio_input()</b> function of the Streamlit library to add an audio recording input.</li>
+            <li>Set the label to "Say your note out loud".</li>
+            <li>Store the input in a variable <b>audio_file</b>.</li>
+        </ul>
+
+
+
+        <p style="font-size: 1.5rem;text-align: left;">
+            <b>Step 5: Check If Audio Is Received</b>
+        </p>
+        <ul style="font-size: 1.5rem;text-align: left;">
+            <li>Use an if condition to check <b>if audio_file is not None</b>.</li>
+        </ul>
+
+
+        <p style="font-size: 1.5rem;text-align: left;">
+            <b>Step 6: Create a Recognizer Object</b>
+        </p>
+        <ul style="font-size: 1.5rem;text-align: left;">
+            <li>
+              Inside the if block, use <b>sr.Recognizer()</b> and store it in a variable <b>recognizer</b>.
+            </li>
+        </ul>
+
+
+        <p style="font-size: 1.5rem;text-align: left;">
+            <b>Step 7: Open and Read the Audio File</b>
+        </p>
+        <ul style="font-size: 1.5rem;text-align: left;">
+            <li>Use <b>with sr.AudioFile(audio_file) as source:</b> to load the file.</li>
+            <li>Inside this block, use <b>recognizer.record(source)</b> to capture the audio and store it in a variable <b>audio</b>.</li>
+        </ul>
+
+        <p style="font-size: 1.5rem;text-align: left;">
+            <b>Step 8: Convert Audio to Text</b>
+        </p>
+        <ul style="font-size: 1.5rem;text-align: left;">
+            <li>Inside the with block, create a try block.</li>
+            <li>Inside it, call <b>recognizer.recognize_google(audio)</b> and store the result in a variable <b>note</b>.</li>
+        </ul>
+       
+
+        <p style="font-size: 1.5rem;text-align: left;">
+            <b>Step 9: Save the Note to a File</b>
+            
+        </p>
+        <ul style="font-size: 1.5rem;text-align: left;">
+           <li>
+            Inside the try block:
+            <ul>
+                <li>Use <b>open("quick_note.txt", "a")</b> to open the file in append mode and store it in the variable <b>f</b>.</li>
+                <li>Use <b>f.write(note + "\n")</b> to save the note.</li>
+                <li>Use <b>f.close()</b> to close the file.</li>
+            </ul>
+           </li>
+        </ul>
+
+        <p style="font-size: 1.5rem;text-align: left;">
+            <b>Step 10: Show Confirmation</b>
+            
+        </p>
+        <ul style="font-size: 1.5rem;text-align: left;">
+           <li>
+            Still inside the try block:
+            <ul>
+                <li>Show a success message <b>"Note saved!"</b> using the <b>success()</b> function of the Streamlit library.</li>
+                <li>Display the note on the screen <b>f"**Note:** {note}"</b> using the <b>markdown()</b> function of the Streamlit library.</li>
+            </ul>
+           </li>
+        </ul>
+
+        <p style="font-size: 1.5rem;text-align: left;">
+            <b>Step 11: Handle Errors</b>
+            
+        </p>
+        <ul style="font-size: 1.5rem;text-align: left;">
+           <li>
+              After the try block, use:
+              <ul>
+                <li>
+                    <b>except sr.UnknownValueError:</b>
+                    <br>Inside it use <b>st.error()</b> to show: "Didn't catch that. Try again."
+                </li>
+                <li>
+                    <b>except Exception as e:</b><br>
+                    Inside it use <b>st.error()</b> to show: f"Error:{e}"
+                </li>
+              </ul>
+           </li>
+        </ul>
+
+      
+        
+
+
+
+       
+       
+    
+
+
+
+        <!-- <br><img style="width: 60%;" src="./images/Image_28.png" alt="" class=""> -->
+
+        <div style="display: flex; justify-content: center;margin-bottom: 2%; gap: 10%;">
+            <a href="https://waytosucceed.github.io/PY_projectshare/" target="_blank" class="button">👉 STEPS FOR
+                SUBMITTING PROJECT</a>
+            <!-- <a href="https://github.com/WayToSucceed-Coding/Class-40-Project-Template.git" target="_blank"
+                class="button">👉 CLICK TO GET IMAGES</a> -->
+        </div>
+        <div style="text-align: left;">
+            <button class="button" id="showImageBtn">Sample Output</button>
+        </div>
+
+        <!-- Hidden Images -->
+
+        <img style="width: 60%;" src="1.gif" alt="Sample GIF" id="sampleImage1" class="hidden-image">
+
+    </div>
+
+    <script>
+        // Get the image and button elements
+
+        var image1 = document.getElementById("sampleImage1");
+
+        var button = document.getElementById("showImageBtn");
+
+        // When the user clicks the button, toggle the visibility of both images
+        button.onclick = function () {
+            if (image1.style.display === "none" || image1.style.display === "") {
+
+                image1.style.display = "block"; // Show the second image
+            } else {
+
+                image1.style.display = "none"; // Hide the first image
+                // Hide the second image
+            }
+        }
+    </script>
+
+</body>
+
+</html>
